@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AutoDetailing Pro – Profesjonalne czyszczenie aut</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ice:#f0f6ff;
+  --warm:#ddeaf8;
+  --blue:#3a7bd5;
+  --blue-dark:#2256a8;
+  --navy:#0d1f3c;
+  --light-text:#4a6080;
+  --steel:#c9dff0;
+  --gold:#5ba3e0;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--ice);color:var(--navy);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5vw;background:rgba(240,246,255,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--warm)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--blue-dark);letter-spacing:.04em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);text-decoration:none;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:var(--blue)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:70px}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:6rem 5vw 4rem 8vw}
+.hero-tag{display:inline-block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:1.5rem}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,4vw,4rem);line-height:1.18;color:var(--navy);margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--blue-dark)}
+.hero-desc{font-size:1rem;line-height:1.8;color:var(--light-text);max-width:420px;margin-bottom:2.8rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;border:none;border-radius:50px;padding:.85rem 2.2rem;font-family:'Jost',sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .3s,transform .2s;display:inline-block}
+.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--blue-dark);border:1.5px solid var(--blue);border-radius:50px;padding:.85rem 2.2rem;font-family:'Jost',sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .3s;display:inline-block}
+.btn-outline:hover{background:var(--blue);color:#fff}
+.hero-right{position:relative;overflow:hidden;background:var(--warm)}
+.hero-right::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#b8d4f9 0%,#7aaee8 40%,#3a7bd5 100%);opacity:.6}
+.hero-visual{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.hero-photo-placeholder{width:320px;height:420px;border-radius:60% 40% 60% 40% / 50% 50% 50% 50%;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(58,123,213,.4));border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.deco-circle{position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.deco-circle.c1{width:200px;height:200px;top:-60px;right:-60px}
+.deco-circle.c2{width:120px;height:120px;bottom:80px;left:30px}
+.deco-circle.c3{width:60px;height:60px;top:50%;left:20px}
+
+/* SECTIONS */
+section{padding:6rem 8vw}
+.section-label{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3vw,2.8rem);line-height:1.2;margin-bottom:1.5rem}
+
+/* ABOUT */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-text p{color:var(--light-text);line-height:1.85;font-size:.97rem;margin-bottom:1rem;font-weight:300}
+.about-stats{display:flex;gap:2.5rem;margin-top:2.5rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--blue);display:block}
+.stat-label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--light-text)}
+.about-image-block{position:relative;display:flex;justify-content:center;align-items:center}
+.about-blob{width:360px;height:400px;background:linear-gradient(135deg,var(--warm) 0%,#b8d4f9 100%);border-radius:40% 60% 70% 30% / 40% 50% 60% 50%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.about-badge{position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;background:var(--blue);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;text-align:center;box-shadow:0 8px 30px rgba(58,123,213,.4)}
+.about-badge span:first-child{font-family:'Playfair Display',serif;font-size:1.6rem}
+.about-badge span:last-child{font-size:.7rem;letter-spacing:.08em}
+
+/* SERVICES */
+.services{background:var(--ice)}
+.services-header{text-align:center;margin-bottom:4rem}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.service-card{background:#fff;border-radius:20px;padding:2.5rem 2rem;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--steel));opacity:0;transition:opacity .3s}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(13,31,60,.1)}
+.service-card:hover::before{opacity:1}
+.service-icon{font-size:2.2rem;margin-bottom:1rem}
+.service-name{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.7rem;color:var(--navy)}
+.service-desc{font-size:.88rem;color:var(--light-text);line-height:1.7;font-weight:300;margin-bottom:.5rem}
+.service-price{margin-top:1rem;font-size:.9rem;color:var(--blue);font-weight:500;letter-spacing:.05em}
+.deposit-note{font-size:.75rem;color:#e67e22;background:#fff8f0;border:1px solid #f0d9b8;border-radius:8px;padding:.4rem .8rem;display:inline-block;margin-top:.5rem}
+
+/* PRICING TABLE */
+#cennik{background:#fff}
+.cennik-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:2rem}
+.price-box{background:var(--ice);border:1.5px solid var(--warm);border-radius:16px;padding:2rem 1.5rem;transition:border-color .3s,transform .3s}
+.price-box:hover{border-color:var(--blue);transform:translateY(-4px)}
+.price-box.featured{border-color:var(--blue);background:linear-gradient(135deg,#f0f6ff,#ddeaf8)}
+.price-box-name{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.3rem;color:var(--navy)}
+.price-box-sub{font-size:.78rem;color:var(--light-text);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.2rem}
+.price-box-amount{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--blue);line-height:1}
+.price-box-amount sup{font-size:1.1rem;vertical-align:super}
+.price-box-from{font-size:.75rem;color:var(--light-text);margin-bottom:1rem}
+.price-box ul{list-style:none;margin-bottom:1.5rem;display:flex;flex-direction:column;gap:.4rem}
+.price-box ul li{font-size:.84rem;color:var(--light-text);padding-left:1.1rem;position:relative}
+.price-box ul li::before{content:'✓';position:absolute;left:0;color:var(--blue);font-weight:500}
+.price-box-btn{display:block;text-align:center;background:var(--blue);color:#fff;padding:.65rem;border-radius:50px;text-decoration:none;font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;transition:background .2s}
+.price-box-btn:hover{background:var(--blue-dark)}
+.price-box.featured .price-box-btn{background:var(--blue-dark)}
+.tab-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.tab-btn{background:none;border:1.5px solid var(--warm);color:var(--light-text);padding:.5rem 1.2rem;border-radius:50px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s;font-family:'Jost',sans-serif}
+.tab-btn.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.tab-pane{display:none}
+.tab-pane.on{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.badge-hot{position:absolute;top:-.5rem;right:1rem;background:var(--blue);color:#fff;font-size:.62rem;font-weight:500;letter-spacing:.12em;padding:.22rem .8rem;border-radius:50px;text-transform:uppercase}
+
+/* DEPOSIT BANNER */
+.deposit-banner{background:linear-gradient(135deg,var(--blue-dark),var(--blue));color:#fff;border-radius:20px;padding:2rem 2.5rem;margin-bottom:3rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.deposit-banner .icon{font-size:2.5rem;flex-shrink:0}
+.deposit-banner h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.4rem}
+.deposit-banner p{font-size:.88rem;opacity:.85;line-height:1.6;font-weight:300}
+
+/* LOYALTY */
+#lojalnosc{background:var(--navy);color:var(--ice)}
+#lojalnosc .section-label{color:var(--steel)}
+#lojalnosc .section-title{color:#fff}
+.loyalty-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;align-items:start}
+.stamp-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:2.5rem;text-align:center}
+.stamp-card h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.5rem;color:#fff}
+.stamp-card p{font-size:.88rem;color:rgba(240,246,255,.6);margin-bottom:2rem;font-weight:300;line-height:1.6}
+.stamps-row{display:flex;justify-content:center;gap:1.5rem;margin-bottom:2rem}
+.stamp{width:80px;height:80px;border-radius:50%;border:2px dashed rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative;transition:all .4s}
+.stamp.filled{border-color:var(--blue);background:rgba(58,123,213,.25);box-shadow:0 0 20px rgba(58,123,213,.4)}
+.stamp.filled::after{content:'✓';position:absolute;bottom:-6px;right:-6px;width:24px;height:24px;background:var(--blue);border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.stamp-reward{background:rgba(58,123,213,.15);border:1px solid rgba(58,123,213,.3);border-radius:12px;padding:1.2rem;display:flex;align-items:center;gap:1rem}
+.stamp-reward span{font-size:1.5rem}
+.stamp-reward div h4{font-size:.95rem;color:#fff;margin-bottom:.2rem}
+.stamp-reward div p{font-size:.8rem;color:rgba(240,246,255,.55);font-weight:300}
+.discount-badge{display:inline-block;background:var(--blue);color:#fff;font-family:'Playfair Display',serif;font-size:1.8rem;border-radius:50%;width:70px;height:70px;line-height:70px;text-align:center;margin-bottom:1rem;box-shadow:0 4px 20px rgba(58,123,213,.5)}
+
+/* CLIENT LOOKUP */
+.lookup-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:2.5rem}
+.lookup-card h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.5rem;color:#fff}
+.lookup-card p{font-size:.88rem;color:rgba(240,246,255,.6);margin-bottom:1.5rem;font-weight:300;line-height:1.6}
+.lookup-form{display:flex;flex-direction:column;gap:1rem}
+.lf-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.lf-input{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:.75rem 1rem;color:#fff;font-family:'Jost',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
+.lf-input::placeholder{color:rgba(240,246,255,.35)}
+.lf-input:focus{border-color:var(--blue)}
+.lf-btn{background:var(--blue);color:#fff;border:none;border-radius:50px;padding:.8rem 2rem;font-family:'Jost',sans-serif;font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s;align-self:flex-start}
+.lf-btn:hover{background:var(--blue-dark)}
+.lookup-result{margin-top:1.5rem;background:rgba(255,255,255,.05);border:1px solid rgba(58,123,213,.3);border-radius:14px;padding:1.5rem;display:none}
+.lookup-result.show{display:block}
+.lr-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;margin-bottom:.3rem}
+.lr-phone{font-size:.82rem;color:rgba(240,246,255,.5);margin-bottom:1.2rem}
+.lr-stamps-row{display:flex;gap:.8rem;margin-bottom:1.2rem}
+.lr-stamp{width:52px;height:52px;border-radius:50%;border:2px dashed rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.lr-stamp.filled{border-color:var(--blue);background:rgba(58,123,213,.2)}
+.lr-msg{font-size:.85rem;line-height:1.5;font-weight:300}
+.lr-msg.win{color:#5de0a0}
+.lr-msg.progress{color:rgba(240,246,255,.6)}
+
+/* TRAVEL */
+.travel{background:var(--navy);color:var(--ice)}
+.travel .section-label{color:var(--steel)}
+.travel .section-title{color:#fff}
+.travel-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem}
+.travel-zones{display:flex;flex-direction:column;gap:1.2rem}
+.zone-card{display:flex;align-items:center;gap:1.5rem;background:rgba(255,255,255,.06);border-radius:14px;padding:1.2rem 1.8rem;border:1px solid rgba(255,255,255,.1)}
+.zone-dot{width:48px;height:48px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.zone-dot.free{background:rgba(93,224,160,.15)}
+.zone-dot.paid{background:rgba(201,169,110,.15)}
+.zone-info h4{font-size:.95rem;margin-bottom:.2rem;color:#fff}
+.zone-info p{font-size:.82rem;color:rgba(240,246,255,.55);font-weight:300}
+.travel-note{background:rgba(58,123,213,.1);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:1.5rem 2rem;margin-top:2rem}
+.travel-note p{font-size:.88rem;color:rgba(240,246,255,.8);line-height:1.7;font-weight:300}
+
+/* CONTACT */
+.contact{background:var(--ice);text-align:center}
+.contact .section-title{margin-bottom:1rem}
+.contact-sub{color:var(--light-text);font-size:.97rem;font-weight:300;margin-bottom:3.5rem}
+.contact-cards{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+.contact-card{background:#fff;border-radius:20px;padding:2.5rem 3rem;min-width:220px;transition:transform .3s,box-shadow .3s;text-decoration:none;color:var(--navy);display:flex;flex-direction:column;align-items:center;gap:1rem}
+.contact-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(13,31,60,.12)}
+.cc-icon{font-size:2.5rem}
+.contact-card h3{font-family:'Playfair Display',serif;font-size:1.1rem}
+.contact-card p{font-size:.9rem;color:var(--blue);font-weight:500}
+.ig-card{background:linear-gradient(135deg,#f0f6ff,#ddeaf8)}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(240,246,255,.5);text-align:center;padding:2rem;font-size:.8rem;letter-spacing:.08em}
+footer span{color:var(--blue)}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-right{height:55vw;min-height:300px}
+  .hero-left{padding:5rem 6vw 3rem}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .travel-grid{grid-template-columns:1fr;gap:2rem}
+  .loyalty-wrap{grid-template-columns:1fr;gap:2rem}
+  .about-image-block{order:-1}
+  .about-blob{width:260px;height:280px}
+}
+@media(max-width:600px){
+  nav{padding:1rem 4vw}
+  .nav-links{gap:1rem}
+  .nav-links a{font-size:.78rem}
+  section{padding:4rem 5vw}
+  .services-grid{grid-template-columns:1fr}
+  .hero-photo-placeholder{width:200px;height:260px}
+  .lf-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AutoDetailing Pro</div>
+  <ul class="nav-links">
+    <li><a href="#o-nas">O nas</a></li>
+    <li><a href="#uslugi">Usługi</a></li>
+    <li><a href="#cennik">Cennik</a></li>
+    <li><a href="#lojalnosc">Pieczątki</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <span class="hero-tag">🚗 Profesjonalny detailing · Mycie zewnętrzne · Czyszczenie wnętrza</span>
+    <h1 class="hero-title">Twoje auto,<br><em>nasz perfekcjonizm</em> —<br>efekt jak nowe</h1>
+    <p class="hero-desc">Specjaliści od mycia zewnętrznego i czyszczenia wnętrza. Przyjedź do nas — my zadbamy o resztę. Profesjonalne preparaty wliczone w cenę.</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">Umów wizytę</a>
+      <a href="#uslugi" class="btn-outline">Zobacz usługi</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="deco-circle c1"></div>
+    <div class="deco-circle c2"></div>
+    <div class="deco-circle c3"></div>
+    <div class="hero-visual">
+      <div class="hero-photo-placeholder">
+        <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:150px;opacity:.7">
+          <rect x="10" y="30" width="100" height="35" rx="8" fill="white" opacity=".3"/>
+          <path d="M20 30 L35 12 L85 12 L100 30" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/>
+          <circle cx="32" cy="65" r="10" stroke="white" stroke-width="3"/>
+          <circle cx="88" cy="65" r="10" stroke="white" stroke-width="3"/>
+          <circle cx="32" cy="65" r="4" fill="white" opacity=".5"/>
+          <circle cx="88" cy="65" r="4" fill="white" opacity=".5"/>
+          <!-- water droplets -->
+          <ellipse cx="55" cy="8" rx="3" ry="5" fill="white" opacity=".5"/>
+          <ellipse cx="65" cy="6" rx="2.5" ry="4" fill="white" opacity=".4"/>
+          <ellipse cx="45" cy="7" rx="2" ry="3.5" fill="white" opacity=".35"/>
+        </svg>
+        <p style="color:rgba(255,255,255,.75);font-size:.78rem;margin-top:1.2rem;letter-spacing:.1em;font-family:'Jost',sans-serif;text-align:center;">AUTODETAILING PRO<br>Profesjonalne czyszczenie aut</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="o-nas">
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p class="section-label">O nas</p>
+      <h2 class="section-title">Pasja do czystych aut<br>od lat</h2>
+      <p>Wierzymy, że czyste auto to nie luksus — to standard. Dlatego do każdego zlecenia podchodzimy z pełnym zaangażowaniem i profesjonalizmem.</p>
+      <p>Używamy wyłącznie certyfikowanych, bezpiecznych preparatów samochodowych — ich koszt jest już wliczony w cenę usługi. Nie doliczamy nic extra.</p>
+      <p>Przyjeżdżasz do nas — my zajmujemy się resztą. Szybko, solidnie i bez ukrytych kosztów.</p>
+      <div class="about-stats">
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">zadowolonych klientów</span></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">lata doświadczenia</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">bezpieczne preparaty</span></div>
+      </div>
+    </div>
+    <div class="about-image-block fade-in">
+      <div class="about-blob">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:linear-gradient(135deg,#b8d4f9,#3a7bd5);">
+          <div style="width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.5);">
+            <span style="font-size:3rem;">🚗</span>
+          </div>
+          <p style="margin-top:1.5rem;color:rgba(255,255,255,.85);font-size:.78rem;letter-spacing:.2em;font-family:'Jost',sans-serif;text-transform:uppercase;">AutoDetailing Pro</p>
+          <p style="color:rgba(255,255,255,.55);font-size:.72rem;letter-spacing:.1em;font-family:'Jost',sans-serif;margin-top:.3rem;">Profesjonalne czyszczenie</p>
+        </div>
+      </div>
+      <div class="about-badge">
+        <span>✓</span>
+        <span>Preparaty<br>wliczone</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="uslugi">
+  <div class="services-header fade-in">
+    <p class="section-label">Nasza oferta</p>
+    <h2 class="section-title">Dwie usługi, jeden efekt —<br><em style="font-style:italic;color:var(--blue-dark)">auto jak nowe</em></h2>
+    <p style="color:var(--light-text);font-size:.95rem;font-weight:300;margin-top:.5rem;">Wszystkie ceny zawierają profesjonalne preparaty. Wymagana zaliczka 30% przy rezerwacji.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:960px;margin:0 auto">
+
+    <!-- ZEWNĘTRZNE -->
+    <div class="service-card fade-in" style="border:2px solid var(--warm)">
+      <div class="service-icon">🚿</div>
+      <h3 class="service-name">Mycie zewnętrzne</h3>
+      <p class="service-desc" style="margin-bottom:1.2rem">Solidne opłukanie i umycie całego nadwozia. Brud, pył, owady — wszystko znika. Szybko, porządnie, bez chemii, która niszczy lakier.</p>
+      <div style="background:var(--ice);border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:1.2rem">
+        <p style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.85rem;font-weight:500">Co wchodzi w skład</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem">
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>💧</span> Opłukanie całego nadwozia</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🪟</span> Mycie wszystkich szyb</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🔵</span> Czyszczenie felg</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>💡</span> Mycie świateł przód i tył</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🪞</span> Mycie lusterek</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🚿</span> Spłukanie całego brudu</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🧤</span> Staranne osuszenie</li>
+        </ul>
+      </div>
+      <p class="service-price">od 60 zł</p>
+      <span class="deposit-note">💳 Zaliczka 30% · preparaty wliczone</span>
+    </div>
+
+    <!-- WNĘTRZE -->
+    <div class="service-card fade-in" style="border:2px solid var(--blue);position:relative">
+      <div style="position:absolute;top:-1px;right:1.5rem;background:var(--blue);color:#fff;font-size:.65rem;font-weight:500;letter-spacing:.12em;padding:.25rem .9rem;border-radius:0 0 10px 10px;text-transform:uppercase">Najpopularniejsze</div>
+      <div class="service-icon">🧹</div>
+      <h3 class="service-name">Czyszczenie wnętrza</h3>
+      <p class="service-desc" style="margin-bottom:1.2rem">Pełne, kompleksowe czyszczenie <strong>całego środka</strong> — od sufitu po dywaniki. Każdy zakamarek, każdy nawiew, każda szczelina. Nic nie umknie naszej uwadze.</p>
+      <div style="background:var(--ice);border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:1.2rem">
+        <p style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.85rem;font-weight:500">Cały środek — bez wyjątku</p>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem">
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🪑</span> Pranie i odkurzanie foteli</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🟫</span> Pranie dywaników i podłóg</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🎛️</span> Czyszczenie deski rozdzielczej</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>💨</span> Czyszczenie nawiewów i szczelin</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🪟</span> Mycie szyb od wewnątrz</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🚪</span> Czyszczenie tapicerek drzwi</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🧳</span> Czyszczenie bagażnika</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🪆</span> Czyszczenie podsufitki</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>🌿</span> Impregnacja plastiku</li>
+          <li style="font-size:.87rem;color:var(--light-text);display:flex;align-items:center;gap:.65rem"><span>✨</span> Usuwanie nieprzyjemnych zapachów</li>
+        </ul>
+      </div>
+      <p class="service-price">od 150 zł</p>
+      <span class="deposit-note">💳 Zaliczka 30% · preparaty wliczone</span>
+    </div>
+
+  </div>
+
+  <!-- COMBO BANNER -->
+  <div style="max-width:960px;margin:2rem auto 0;background:linear-gradient(135deg,var(--blue-dark),var(--blue));border-radius:20px;padding:2rem 2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;color:#fff" class="fade-in">
+    <div style="font-size:2.5rem;flex-shrink:0">🚗✨</div>
+    <div style="flex:1">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.4rem">Zewnętrze + Wnętrze razem?</h3>
+      <p style="font-size:.88rem;opacity:.85;line-height:1.6;font-weight:300">Zamów obie usługi jednocześnie — skontaktuj się, chętnie dopasujemy pakiet do Twojego auta. Auto wychodzi od nas jak prosto z salonu!</p>
+    </div>
+    <a href="#kontakt" style="background:#fff;color:var(--blue-dark);border-radius:50px;padding:.75rem 1.8rem;font-size:.85rem;font-weight:500;text-decoration:none;white-space:nowrap;letter-spacing:.07em;text-transform:uppercase;flex-shrink:0">Umów pakiet</a>
+  </div>
+</section>
+
+<!-- CENNIK -->
+<section id="cennik">
+  <p class="section-label">Przejrzyste ceny</p>
+  <h2 class="section-title">Cennik</h2>
+  <div class="deposit-banner fade-in">
+    <div class="icon">💳</div>
+    <div>
+      <h3>Wymagana zaliczka przy rezerwacji</h3>
+      <p>Przy każdej rezerwacji pobieramy zaliczkę 30% wartości usługi. Zaliczka gwarantuje termin i pokrywa koszt przygotowania preparatów. Wszystkie ceny zawierają już środki czyszczące — żadnych dopłat.</p>
+    </div>
+  </div>
+
+  <div class="tab-btns fade-in">
+    <button class="tab-btn on" onclick="showTab('z',this)">🚿 Mycie zewnętrzne</button>
+    <button class="tab-btn" onclick="showTab('w',this)">🧹 Czyszczenie wnętrza</button>
+    <button class="tab-btn" onclick="showTab('k',this)">🚗✨ Pakiet: Oba</button>
+  </div>
+
+  <!-- ZEWNĘTRZNE -->
+  <div class="tab-pane on" id="tz">
+    <div class="price-box fade-in" style="position:relative">
+      <div class="price-box-name">Mycie Zewnętrzne S</div>
+      <div class="price-box-sub">Hatchback / Sedan</div>
+      <div class="price-box-amount"><sup>od </sup>60<sup> zł</sup></div>
+      <div class="price-box-from">zaliczka: ok. 18 zł · preparaty wliczone</div>
+      <ul>
+        <li>Opłukanie całego nadwozia</li>
+        <li>Mycie szyb zewnętrznych</li>
+        <li>Czyszczenie felg</li>
+        <li>Mycie świateł i lusterek</li>
+        <li>Spłukanie całego brudu</li>
+        <li>Osuszenie ręcznikiem</li>
+      </ul>
+      <a href="#kontakt" class="price-box-btn">Umów się</a>
+    </div>
+    <div class="price-box featured fade-in" style="position:relative">
+      <div class="badge-hot">Popularne</div>
+      <div class="price-box-name">Mycie Zewnętrzne M</div>
+      <div class="price-box-sub">Kombi / SUV / Van</div>
+      <div class="price-box-amount"><sup>od </sup>80<sup> zł</sup></div>
+      <div class="price-box-from">zaliczka: ok. 24 zł · preparaty wliczone</div>
+      <ul>
+        <li>Opłukanie całego nadwozia</li>
+        <li>Mycie szyb zewnętrznych</li>
+        <li>Czyszczenie felg</li>
+        <li>Mycie świateł i lusterek</li>
+        <li>Spłukanie całego brudu</li>
+        <li>Osuszenie ręcznikiem</li>
+      </ul>
+      <a href="#kontakt" class="price-box-btn">Umów się</a>
+    </div>
+    <div class="price-box fade-in" style="position:relative">
+      <div class="price-box-name">Mycie Zewnętrzne XL</div>
+      <div class="price-box-sub">Bus / Dostawczak / Terenowy</div>
+      <div class="price-box-amount"><sup>od </sup>100<sup> zł</sup></div>
+      <div class="price-box-from">zaliczka: ok. 30 zł · preparaty wliczone</div>
+      <ul>
+        <li>Opłukanie całego nadwozia</li>
+        <li>Mycie szyb zewnętrznych</li>
+        <li>Czyszczenie felg</li>
+        <li>Mycie świateł i lusterek</li>
+        <li>Spłukanie całego brudu</li>
+        <li>Osuszenie ręcznikiem</li>
+      </ul>
+      <a href="#kontakt" class="price-box-btn">Umów się</a>
+    </div>
+  </div>
+
+  <!-- WNĘTRZE -->
+  <div class="tab-pane" id="tw">
+    <div class="price-box fade-in">
+      <div class="price-box-name">Wnętrze S</div>
+      <div class="price-box-sub">Hatchback / Sedan</div>
+      <div class="price-box-amount"><sup>od </sup>150<sup> zł</sup></div>
+      <div class="price-box-from">zaliczka: ok. 45 zł · preparaty wliczone</div>
+      <ul>
+        <li>Odkurzanie i pranie foteli</li>
+        <li>Pranie dywaników i podłóg</li>
+        <li>Czyszczenie deski rozdzielczej</li>
+        <li>Czyszczenie nawiewów i szczelin</li>
+        <li>Mycie szyb od wewnątrz</li>
+        <li>Czyszczenie drzwi i bagażnika</li>
+        <li>Impregnacja plastiku</li>
+        <li>Usuwanie zapachów</li>
+      </ul>
+      <a href="#kontakt" class="price-box-btn">Umów się</a>
+    </div>
+    <div class="price-box featured fade-in" style="position:relative">
+      <div class="badge-hot">Popularne</div>
+      <div class="price-box-name">Wnętrze M</div>
+      <div class="price-box-sub">Kombi / SUV / Van</div>
+      <div class="price-box-amount"><sup>od </sup>200<sup> zł</sup></div>
+      <div class="price-box-from">zaliczka: ok. 60 zł · preparaty wliczone</div>
+      <ul>
+        <li>Odkurzanie i pranie foteli</li>
+        <li>Pranie dywaników i podłóg</li>
+        <li>Czyszczenie deski rozdzielczej</li>
+        <li>Czyszczenie nawiewów i szczelin</li>
+        <li>Mycie szyb od wewnątrz</li>
+        <li>Czyszczenie drzwi i bagażnika</li>
+        <li>Czyszczenie podsufitki</li>
+        <li>Impregnacja plastiku</li>
+        <li>Usuwanie zapachów</li>
+      </ul>
+      <a href="#kontakt" class="price-box-btn">Umów się</a>
+    </div>
+    <div class="price-box fade-in">
+      <div class="price-box-name">Wnętrze XL</div>
+      <div class="price-box-sub">Bus / Dostawczak / Terenowy</div>
+      <div class="price-box-amount"><sup>od </sup>280<sup> zł</sup></div>
+      <div class="price-box-from">zaliczka: ok. 84 zł · preparaty wliczone</div>
+      <ul>
+        <li>Odkurzanie i pranie foteli (6–9 os.)</li>
+        <li>Pranie dywaników i podłóg</li>
+        <li>Czyszczenie deski rozdzielczej</li>
+        <li>Czyszczenie nawiewów i szczelin</li>
+        <li>Mycie szyb od wewnątrz</li>
+        <li>Czyszczenie drzwi i bagażnika</li>
+        <li>Czyszczenie podsufitki</li>
+        <li>Impregnacja plastiku</li>
+        <li>Usuwanie zapachów</li>
+      </ul>
+      <a href="#kontakt" class="price-box-btn">Umów się</a>
+    </div>
+  </div>
+
+  <!-- PAKIET OBA -->
+  <div class="tab-pane" id="tk">
+    <div class="price-box fade-in" style="position:relative">
+      <div class="price-box-name">Pakiet Komplet S</div>
+      <div class="price-box-sub">Hatchback / Sedan</div>
+      <div class="price-box-amount"><sup>od </sup>190<sup> zł</sup></div>
+      <div class="price-box-from">zaliczka: ok. 57 zł · oszczędzasz vs osobno!</div>
+      <ul>
+        <li>Pełne mycie zewnętrzne</li>
+        <li>Pełne czyszczenie wnętrza</li>
+        <li>Wszystko z obu usług</li>
+        <li>Auto jak ze salonu</li>
+      </ul>
+      <a href="#kontakt" class="price-box-btn">Umów się</a>
+    </div>
+    <div class="price-box featured fade-in" style="position:relative">
+      <div class="badge-hot">Bestseller</div>
+      <div class="price-box-name">Pakiet Komplet M</div>
+      <div class="price-box-sub">Kombi / SUV / Van</div>
+      <div class="price-box-amount"><sup>od </sup>250<sup> zł</sup></div>
+      <div class="price-box-from">zaliczka: ok. 75 zł · oszczędzasz vs osobno!</div>
+      <ul>
+        <li>Pełne mycie zewnętrzne</li>
+        <li>Pełne czyszczenie wnętrza</li>
+        <li>Wszystko z obu usług</li>
+        <li>Auto jak ze salonu</li>
+      </ul>
+      <a href="#kontakt" class="price-box-btn">Umów się</a>
+    </div>
+    <div class="price-box fade-in">
+      <div class="price-box-name">Pakiet Komplet XL</div>
+      <div class="price-box-sub">Bus / Dostawczak / Terenowy</div>
+      <div class="price-box-amount"><sup>od </sup>350<sup> zł</sup></div>
+      <div class="price-box-from">zaliczka: ok. 105 zł · oszczędzasz vs osobno!</div>
+      <ul>
+        <li>Pełne mycie zewnętrzne</li>
+        <li>Pełne czyszczenie wnętrza</li>
+        <li>Wszystko z obu usług</li>
+        <li>Auto jak ze salonu</li>
+      </ul>
+      <a href="#kontakt" class="price-box-btn">Umów się</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOYALTY / PIECZĄTKI -->
+<section id="lojalnosc">
+  <p class="section-label">Program lojalnościowy</p>
+  <h2 class="section-title">Zbieraj pieczątki,<br>oszczędzaj 50%</h2>
+  <p style="color:rgba(240,246,255,.65);font-size:.95rem;line-height:1.7;font-weight:300;max-width:520px;margin-bottom:0">
+    Za każde sprzątanie auta otrzymujesz pieczątkę. Zbierz 3 pieczątki i ciesz się 50% zniżki na kolejną usługę!
+  </p>
+
+  <div class="loyalty-wrap">
+    <!-- HOW IT WORKS -->
+    <div class="stamp-card fade-in">
+      <h3>Jak to działa?</h3>
+      <p>1 usługa = 1 pieczątka. Zbierz 3 i odbierz nagrodę — aż 50% taniej na następne czyszczenie.</p>
+      <div class="stamps-row">
+        <div class="stamp filled" id="demo-s1">🚗</div>
+        <div class="stamp filled" id="demo-s2">🚗</div>
+        <div class="stamp filled" id="demo-s3">🚗</div>
+      </div>
+      <div class="stamp-reward">
+        <div class="discount-badge">−50%</div>
+        <div>
+          <h4>Gratulacje! Masz 3 pieczątki!</h4>
+          <p>Następne czyszczenie auta z rabatem 50%. Poinformuj o tym przy rezerwacji.</p>
+        </div>
+      </div>
+      <p style="margin-top:1.5rem;font-size:.8rem;color:rgba(240,246,255,.4);line-height:1.6">* Pieczątki są przypisane do klienta (imię, nazwisko, nr tel). Sprawdź swój stan poniżej.</p>
+    </div>
+
+    <!-- CLIENT LOOKUP -->
+    <div class="lookup-card fade-in">
+      <h3>Sprawdź swoje pieczątki</h3>
+      <p>Wpisz swoje dane, aby zobaczyć ile pieczątek zebrałeś i czy przysługuje Ci zniżka.</p>
+      <div class="lookup-form">
+        <div class="lf-row">
+          <input class="lf-input" type="text" id="lf-name" placeholder="Imię i nazwisko" />
+          <input class="lf-input" type="tel" id="lf-phone" placeholder="Nr telefonu" />
+        </div>
+        <button class="lf-btn" onclick="lookupClient()">Sprawdź pieczątki →</button>
+      </div>
+      <div class="lookup-result" id="lr">
+        <div class="lr-name" id="lr-name"></div>
+        <div class="lr-phone" id="lr-phone"></div>
+        <div class="lr-stamps-row" id="lr-stamps"></div>
+        <div class="lr-msg" id="lr-msg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <p class="section-label">Kontakt</p>
+  <h2 class="section-title">Zarezerwuj wizytę</h2>
+  <p class="contact-sub">Zadzwoń, napisz lub wyślij e-mail — ustalamy termin i czekamy na Ciebie! 🚗</p>
+  <div class="contact-cards">
+    <a href="tel:+48000000000" class="contact-card fade-in">
+      <div class="cc-icon">📞</div>
+      <h3>Telefon</h3>
+      <p>+48 668 867 909</p>
+      <span style="font-size:.78rem;color:var(--light-text);margin-top:.3rem">Zadzwoń lub napisz SMS</span>
+    </a>
+    <a href="mailto:kontakt@autodetailingpro.pl" class="contact-card fade-in">
+      <div class="cc-icon">✉️</div>
+      <h3>E-mail</h3>
+      <p>kontakt@autodetailingpro.pl</p>
+      <span style="font-size:.78rem;color:var(--light-text);margin-top:.3rem">Wyślij zapytanie</span>
+    </a>
+    <a href="https://instagram.com" target="_blank" rel="noopener" class="contact-card ig-card fade-in">
+      <div class="cc-icon">📸</div>
+      <h3>Instagram</h3>
+      <p>@autodetailingpro</p>
+      <span style="font-size:.78rem;color:var(--light-text);margin-top:.3rem">Napisz w wiadomości prywatnej</span>
+    </a>
+    <a href="https://facebook.com" target="_blank" rel="noopener" class="contact-card fade-in">
+      <div class="cc-icon">💬</div>
+      <h3>Messenger</h3>
+      <p>AutoDetailing Pro</p>
+      <span style="font-size:.78rem;color:var(--light-text);margin-top:.3rem">Szybki kontakt przez Messenger</span>
+    </a>
+  </div>
+  <p style="margin-top:3.5rem;font-size:.85rem;color:var(--light-text)">✨ <em>Każdy klient jest dla nas wyjątkowy — nie możemy się doczekać każdego nowego zlecenia!</em></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>AutoDetailing Pro</span> · Profesjonalne czyszczenie aut · Wszelkie prawa zastrzeżone</p>
+</footer>
+
+<script>
+// NAV scroll
+window.addEventListener('scroll',()=>{
+  const nav=document.querySelector('nav');
+  nav.style.boxShadow=scrollY>40?'0 2px 20px rgba(13,31,60,.1)':'none';
+});
+
+// Fade-in
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*80);
+  });
+},{threshold:.12});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// Price tabs
+function showTab(id,btn){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('t'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ── LOYALTY DATABASE ──
+// Baza danych klientów (localStorage — persists in browser)
+function getDB(){
+  try{return JSON.parse(localStorage.getItem('adp_clients')||'[]')}catch{return[]}
+}
+function saveDB(db){localStorage.setItem('adp_clients',JSON.stringify(db))}
+
+// Demo data — pre-seeded clients
+(function seedDemo(){
+  const db=getDB();
+  if(db.length>0) return; // already seeded
+  const demo=[
+    {name:'Jan Kowalski',phone:'600100200',stamps:2},
+    {name:'Anna Nowak',phone:'700200300',stamps:3},
+    {name:'Piotr Wiśniewski',phone:'500300400',stamps:1},
+    {name:'Maria Zielińska',phone:'600400500',stamps:0},
+  ];
+  saveDB(demo);
+})();
+
+function normalize(str){return str.toLowerCase().replace(/\s+/g,'').replace(/[^a-ząćęłńóśźż0-9]/gi,'');}
+
+function lookupClient(){
+  const rawName=document.getElementById('lf-name').value.trim();
+  const rawPhone=document.getElementById('lf-phone').value.trim();
+  if(!rawName&&!rawPhone){alert('Podaj imię/nazwisko lub numer telefonu.');return;}
+
+  const db=getDB();
+  const match=db.find(c=>{
+    const nameMatch=rawName&&normalize(c.name).includes(normalize(rawName));
+    const phoneMatch=rawPhone&&normalize(c.phone).includes(normalize(rawPhone));
+    return (rawName&&rawPhone)?(nameMatch&&phoneMatch):(nameMatch||phoneMatch);
+  });
+
+  const lr=document.getElementById('lr');
+  lr.classList.add('show');
+
+  if(!match){
+    document.getElementById('lr-name').textContent='Nie znaleziono klienta';
+    document.getElementById('lr-phone').textContent='Sprawdź dane lub skontaktuj się z nami';
+    document.getElementById('lr-stamps').innerHTML='';
+    document.getElementById('lr-msg').className='lr-msg progress';
+    document.getElementById('lr-msg').textContent='Jeśli jesteś nowym klientem — witamy! Zarezerwuj pierwszą wizytę i zacznij zbierać pieczątki.';
+    return;
+  }
+
+  document.getElementById('lr-name').textContent=match.name;
+  document.getElementById('lr-phone').textContent='Tel: '+match.phone;
+
+  const stampsRow=document.getElementById('lr-stamps');
+  stampsRow.innerHTML='';
+  for(let i=1;i<=3;i++){
+    const s=document.createElement('div');
+    s.className='lr-stamp'+(i<=match.stamps?' filled':'');
+    s.textContent=i<=match.stamps?'🚗':'○';
+    stampsRow.appendChild(s);
+  }
+
+  const msg=document.getElementById('lr-msg');
+  if(match.stamps>=3){
+    msg.className='lr-msg win';
+    msg.innerHTML='🎉 Masz <strong>3 pieczątki!</strong> Przysługuje Ci <strong>−50% na następne czyszczenie</strong>. Poinformuj nas przy rezerwacji!';
+  } else {
+    const left=3-match.stamps;
+    msg.className='lr-msg progress';
+    msg.textContent='Masz '+match.stamps+' z 3 pieczątek. Jeszcze '+left+(left===1?' pieczątka':left===2?' pieczątki':' pieczątki')+' do zniżki −50%!';
+  }
+}
+
+// Allow Enter key in lookup fields
+['lf-name','lf-phone'].forEach(id=>{
+  document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')lookupClient();});
+});
+</script>
+</body>
+</html>
